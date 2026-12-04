@@ -1,0 +1,26 @@
+
+:root {
+  --bg-white: #ffffff;
+  --bg-muted: #f2f2f2;
+  --bg-surface: #fafafa;
+  --bg-table-head: #eaeaea;
+  --bg-footer: #dcdcdc;
+  --bg-dark: #111111;
+  --bg-step-done: #555555;
+
+  --text-main: #111111;
+  --text-muted: #555555;
+  --text-light: #777777;
+  --text-on-dark: #ffffff;
+
+  --border-dark: #222222;
+  --border-mid: #999999;
+  --border-light: #cccccc;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  --container-max: 1140px;
+}
