@@ -282,6 +282,31 @@ input[type="radio"]:focus-visible + label,
   color: var(--text-muted);
 }
 
+.section {
+  padding: 64px 0;
+}
+
+.section-muted {
+  background-color: var(--bg-muted);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 36px;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
 
 /* Hero sekcija */
 .hero {
@@ -337,4 +362,110 @@ input[type="radio"]:focus-visible + label,
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-dark);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.service-card:hover .media-frame img,
+.gallery-item:hover .media-frame img,
+.vehicle-card:hover .media-frame img {
+  transform: scale(1.03);
+}
+
+
+/* Kartice storitev */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card .placeholder-box,
+.service-card .media-frame {
+  height: 176px;
+  margin-bottom: 16px;
+}
+
+.service-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.service-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.service-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service-price {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Kako deluje rezervacija */
+.process-step {
+  text-align: center;
+  padding: 8px 10px;
+}
+
+.process-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  background-color: var(--bg-white);
+}
+
+.process-step h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.process-step p {
+  font-size: 13px;
+  color: var(--text-muted);
 }
