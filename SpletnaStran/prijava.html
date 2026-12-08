@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prijava — DetailX Garage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>DETAILX GARAGE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="index.html">Domov</a>
+        <a href="index.html#storitve">Storitve</a>
+        <a href="index.html#galerija">Galerija</a>
+        <a href="rezervacija.html">Rezervacija</a>
+        <a href="index.html#o-nas">O nas</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="prijava.html" class="btn btn-outline">Prijava</a>
+        <a href="rezervacija.html" class="btn btn-primary">Rezerviraj termin</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card" aria-label="Prijava ali registracija">
+      <input type="radio" name="auth-tab" id="tab-prijava" class="sr-only" checked>
+      <input type="radio" name="auth-tab" id="tab-registracija" class="sr-only">
+
+      <div class="auth-tabs" role="tablist">
+        <label for="tab-prijava" class="auth-tab">Prijava</label>
+        <label for="tab-registracija" class="auth-tab">Registracija</label>
+      </div>
+
+      <!-- Zavihek: Prijava -->
+      <div class="auth-panel auth-panel-login">
+        <h1>Dobrodošel nazaj</h1>
+        <p class="auth-subtitle">
+          Prijavi se za pregled rezervacij, statusa obdelave vozila in svoje garaže.
+        </p>
+
+        <form action="profil.html" method="get" class="auth-form">
+          <div class="form-field">
+            <label for="login-email">E-pošta</label>
+            <input type="email" id="login-email" name="email" class="form-input" placeholder="ime@primer.si" required>
+          </div>
+
+          <div class="form-field">
+            <label for="login-password">Geslo</label>
+            <input type="password" id="login-password" name="geslo" class="form-input" placeholder="••••••••" required>
+          </div>
+
+          <div class="auth-options-row">
+            <label class="checkbox-inline">
+              <input type="checkbox" name="zapomni">
+              <span>Zapomni si me</span>
+            </label>
+            <a href="#kontakt" class="forgot-link">Pozabljeno geslo?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Prijava</button>
+        </form>
+
+        <div class="auth-divider">ali</div>
+
+        <label for="tab-registracija" class="btn btn-outline btn-full">Ustvari nov račun</label>
+
+        <a href="rezervacija.html" class="auth-guest-link">← Nadaljuj brez prijave (rezervacija kot gost)</a>
+      </div>
+
+      <div class="auth-panel auth-panel-register">
+        <h1>Ustvari nov račun</h1>
+        <p class="auth-subtitle">
+          Registriraj se za hiter pregled rezervacij, obvestila o obdelavi in svojo garažo.
+        </p>
+
+        <form action="profil.html" method="get" class="auth-form">
+          <div class="form-field">
+            <label for="reg-name">Ime in priimek</label>
+            <input type="text" id="reg-name" name="ime" class="form-input" placeholder="Janez Novak" required>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-email">E-pošta</label>
+            <input type="email" id="reg-email" name="email" class="form-input" placeholder="ime@primer.si" required>
+          </div>
+
+          <div class="form-field">
+            <label for="reg-phone">Telefon</label>
+            <input type="tel" id="reg-phone" name="telefon" class="form-input" placeholder="041 000 000">
+          </div>
+
+          <div class="form-field">
+            <label for="reg-password">Geslo</label>
+            <input type="password" id="reg-password" name="geslo" class="form-input" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Registracija</button>
+        </form>
+
+        <div class="auth-divider">ali</div>
+
+        <label for="tab-prijava" class="btn btn-outline btn-full">Že imaš račun? Prijava</label>
+
+        <a href="rezervacija.html" class="auth-guest-link">← Nadaljuj brez prijave (rezervacija kot gost)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>DETAILX GARAGE</h4>
+          <p>Beyond clean. Beyond ordinary.<br>Precision in every detail.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Povezave</h4>
+          <ul>
+            <li><a href="index.html#storitve">Storitve</a></li>
+            <li><a href="index.html#galerija">Galerija</a></li>
+            <li><a href="rezervacija.html">Rezervacija</a></li>
+            <li><a href="profil.html">Moj profil</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <p>Naslov: [ulica, kraj]</p>
+          <p>Tel.: [telefon]</p>
+          <p>E-pošta: [e-pošta]</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Delovni čas</h4>
+          <p>Pon–Pet: 8:00–18:00</p>
+          <p>Sob: 9:00–13:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 DetailX Garage · Crafted by Justin • Blaž • Tijan
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

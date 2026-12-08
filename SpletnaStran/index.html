@@ -134,6 +134,95 @@
       </div>
     </section>
 
+    <section id="galerija" class="section section-muted">
+      <div class="container gallery-section">
+        <div class="section-header">
+          <h2>Galerija – prej / potem</h2>
+        </div>
+
+        <input type="radio" name="galerija-filter" id="filter-vse" class="sr-only" checked>
+        <input type="radio" name="galerija-filter" id="filter-poliranje" class="sr-only">
+        <input type="radio" name="galerija-filter" id="filter-notranjost" class="sr-only">
+        <input type="radio" name="galerija-filter" id="filter-keramika" class="sr-only">
+        <input type="radio" name="galerija-filter" id="filter-wrapping" class="sr-only">
+
+        <div class="gallery-filters" role="group" aria-label="Filtriranje galerije">
+          <label for="filter-vse" class="filter-pill">Vse</label>
+          <label for="filter-poliranje" class="filter-pill">Poliranje</label>
+          <label for="filter-notranjost" class="filter-pill">Notranjost</label>
+          <label for="filter-keramika" class="filter-pill">Keramika</label>
+          <label for="filter-wrapping" class="filter-pill">Wrapping</label>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item" data-cat="poliranje keramika">
+            <div class="media-frame">
+              <img src="slike/gallery-bmw-prej.jpg" alt="BMW M3 Competition pred detajliranjem">
+              <span class="media-badge media-badge-before">PREJ</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-cat="poliranje keramika">
+            <div class="media-frame">
+              <img src="slike/gallery-bmw-potem.jpg" alt="BMW M3 Competition po poliranju in keramični zaščiti">
+              <span class="media-badge media-badge-after">POTEM</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-cat="notranjost wrapping">
+            <div class="media-frame">
+              <img src="slike/gallery-mercedes-prej.jpg" alt="Mercedes-AMG C63 Coupe pred preoblečenjem v folijo">
+              <span class="media-badge media-badge-before">PREJ</span>
+            </div>
+          </div>
+          <div class="gallery-item" data-cat="notranjost wrapping">
+            <div class="media-frame">
+              <img src="slike/gallery-mercedes-potem.jpg" alt="Mercedes-AMG C63 Coupe po preoblečenju v mat črno folijo">
+              <span class="media-badge media-badge-after">POTEM</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#galerija" class="btn btn-outline">Odpri celotno galerijo</a>
+      </div>
+    </section>
+
+       <!-- Mnenja strank -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Mnenja strank</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="review-card">
+            <div class="review-stars" aria-label="Ocena 5 od 5 zvezdic">★★★★★</div>
+            <p class="review-quote">»Avto po globinskem čiščenju in poliranju izgleda kot nov. Spletna rezervacija je bila hitra, cena pa točno takšna, kot je pisalo v izračunu.«</p>
+            <p class="review-author">Luka Kovačič  · Detailing & poliranje</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="Ocena 5 od 5 zvezdic">★★★★★</div>
+            <p class="review-quote">»Vrhunska natančnost pri lepljenju mat folije, brez enega samega vidnega roba. Termin je držal do minute, ekipa pa je res profesionalna.«</p>
+            <p class="review-author">Nina Zupančič · Car wrapping</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="Ocena 5 od 5 zvezdic">★★★★★</div>
+            <p class="review-quote">»Hitro so odkrili napako na elektroniki, ki je drugje niso našli. Zelo korekten odnos, jasna razlaga pred posegom in enostavno naročanje prek spleta.«</p>
+            <p class="review-author">Matej Horvat · Avto diagnostika</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temni CTA pas -->
+    <section class="cta-banner">
+      <div class="container">
+        <h2>Pripravljen na nov sijaj?</h2>
+        <p>Prost termin izbereš v manj kot minuti.</p>
+        <a href="rezervacija.html" class="btn btn-white">Rezerviraj termin</a>
+      </div>
+    </section>
+  </main>
 
   <footer id="kontakt" class="site-footer">
     <div class="container">
@@ -168,7 +257,7 @@
       </div>
 
       <div class="footer-bottom">
-        © 2026 DetailX Garage · Crafted by Justin • Blaž • Tijan
+        © 2026 DetailX Garage · Coded by Blaž • Designed by Tijan • Documented by Justin  
       </div>
     </div>
   </footer>
