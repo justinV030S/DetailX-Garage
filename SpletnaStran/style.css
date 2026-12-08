@@ -469,3 +469,238 @@ input[type="radio"]:focus-visible + label,
   font-size: 13px;
   color: var(--text-muted);
 }
+
+
+/* Galerija prej / potem z osnovnim CSS filtriranjem */
+.gallery-section {
+  position: relative;
+  text-align: center;
+}
+
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-dark);
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-pill:hover {
+  background-color: #e6e6e6;
+}
+
+#filter-vse:checked ~ .gallery-filters label[for="filter-vse"],
+#filter-poliranje:checked ~ .gallery-filters label[for="filter-poliranje"],
+#filter-notranjost:checked ~ .gallery-filters label[for="filter-notranjost"],
+#filter-keramika:checked ~ .gallery-filters label[for="filter-keramika"],
+#filter-wrapping:checked ~ .gallery-filters label[for="filter-wrapping"] {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.gallery-item .placeholder-box,
+.gallery-item .media-frame {
+  height: 185px;
+}
+
+#filter-poliranje:checked ~ .gallery-grid .gallery-item:not([data-cat~="poliranje"]),
+#filter-notranjost:checked ~ .gallery-grid .gallery-item:not([data-cat~="notranjost"]),
+#filter-keramika:checked ~ .gallery-grid .gallery-item:not([data-cat~="keramika"]),
+#filter-wrapping:checked ~ .gallery-grid .gallery-item:not([data-cat~="wrapping"]) {
+  display: none;
+}
+
+
+/* Mnenja strank */
+.review-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-stars {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--text-main);
+}
+
+.review-quote {
+  font-size: 14px;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.review-author {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Temni CTA pas */
+.cta-banner {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  text-align: center;
+  padding: 64px 0;
+}
+
+.cta-banner h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.cta-banner p {
+  font-size: 15px;
+  color: #cccccc;
+  margin-bottom: 24px;
+}
+
+
+.auth-page {
+  background-color: var(--bg-muted);
+  padding: 56px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 28px 32px 32px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-light);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+#tab-prijava:checked ~ .auth-tabs label[for="tab-prijava"],
+#tab-registracija:checked ~ .auth-tabs label[for="tab-registracija"] {
+  color: var(--text-main);
+  border-bottom-color: var(--bg-dark);
+}
+
+.auth-panel {
+  display: none;
+}
+
+#tab-prijava:checked ~ .auth-panel-login,
+#tab-registracija:checked ~ .auth-panel-register {
+  display: block;
+}
+
+.auth-card h1 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-inline input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--bg-dark);
+}
+
+.forgot-link {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text-light);
+  font-size: 12.5px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border-light);
+}
+
+.auth-guest-link {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.auth-guest-link:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+}
