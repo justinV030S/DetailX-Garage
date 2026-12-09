@@ -704,3 +704,322 @@ input[type="radio"]:focus-visible + label,
   color: var(--text-main);
   text-decoration: underline;
 }
+
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 36px 0 64px;
+}
+
+.profile-sidebar {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+}
+
+.profile-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #cccccc;
+  border: 1px solid var(--border-mid);
+  flex-shrink: 0;
+}
+
+.profile-user-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-user-email {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-nav a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.profile-nav a:hover {
+  background-color: var(--bg-muted);
+}
+
+.profile-nav a.is-active {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.profile-header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.profile-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Kartica trenutne obdelave */
+.status-card {
+  background-color: var(--bg-muted);
+  border: 1.5px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.status-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.status-card-top h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.badge-dark {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.progress-tracker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.tracker-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.tracker-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background-color: var(--border-mid);
+  z-index: 1;
+}
+
+.tracker-step.has-done-line:not(:last-child)::after {
+  background-color: var(--bg-dark);
+}
+
+.tracker-dot {
+  position: relative;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-dark);
+  background-color: var(--bg-white);
+  box-shadow: 0 0 0 8px var(--bg-muted);
+}
+
+.tracker-dot.is-done {
+  background-color: var(--bg-dark);
+}
+
+.tracker-label {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.tracker-label.is-muted {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.status-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Tabela rezervacij */
+.table-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.table-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.table-card-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.bookings-table th {
+  background-color: var(--bg-table-head);
+  text-align: left;
+  padding: 11px 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.bookings-table td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark);
+  background-color: var(--bg-white);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Moja garaža */
+.garage-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.garage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vehicle-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.vehicle-card .placeholder-box,
+.vehicle-card .media-frame {
+  height: 140px;
+  margin-bottom: 14px;
+}
+
+.vehicle-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.vehicle-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.vehicle-service {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.garage-add-card {
+  min-height: 250px;
+  border: 1.5px dashed var(--border-mid);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.garage-add-card:hover {
+  border-color: var(--border-dark);
+  color: var(--text-main);
+  background-color: var(--bg-muted);
+}
+
+.garage-add-plus {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
