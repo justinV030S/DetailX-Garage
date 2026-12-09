@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moj profil — DetailX Garage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>DETAILX GARAGE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="index.html">Domov</a>
+        <a href="index.html#storitve">Storitve</a>
+        <a href="index.html#galerija">Galerija</a>
+        <a href="rezervacija.html">Rezervacija</a>
+        <a href="index.html#o-nas">O nas</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="prijava.html" class="btn btn-outline">Prijava</a>
+        <a href="rezervacija.html" class="btn btn-primary">Rezerviraj termin</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container profile-layout">
+      <aside class="profile-sidebar" aria-label="Uporabniški meni">
+        <div class="profile-user">
+          <div class="profile-avatar" aria-hidden="true"></div>
+          <div>
+            <div class="profile-user-name">[Ime Priimek]</div>
+            <div class="profile-user-email">ime@primer.si</div>
+          </div>
+        </div>
+
+        <nav class="profile-nav">
+          <a href="#pregled">Pregled</a>
+          <a href="#moje-rezervacije" class="is-active">Moje rezervacije</a>
+          <a href="#moja-garaza">Moja garaža</a>
+          <a href="#moje-rezervacije">Zgodovina storitev</a>
+          <a href="#pregled">Nastavitve računa</a>
+          <a href="prijava.html">Odjava</a>
+        </nav>
+      </aside>
+
+      <!-- Glavna vsebina profila -->
+      <div class="profile-main">
+        <div id="pregled" class="profile-header">
+          <div>
+            <h1>Pozdravljen, [Ime]!</h1>
+            <p>Tukaj spremljaš svoje rezervacije in vozila.</p>
+          </div>
+          <a href="rezervacija.html" class="btn btn-primary">+ Nova rezervacija</a>
+        </div>
+
+        <!-- Trenutna obdelava -->
+        <section class="status-card" aria-label="Trenutna obdelava vozila">
+          <div class="status-card-top">
+            <h2>Trenutna obdelava · Audi RS6 Avant (MB AB-123)</h2>
+            <span class="badge-dark">V obdelavi</span>
+          </div>
+
+          <div class="progress-tracker">
+            <div class="tracker-step has-done-line">
+              <span class="tracker-dot is-done" aria-hidden="true"></span>
+              <span class="tracker-label">Potrjeno</span>
+            </div>
+
+            <div class="tracker-step">
+              <span class="tracker-dot is-done" aria-hidden="true"></span>
+              <span class="tracker-label">V obdelavi</span>
+            </div>
+
+            <div class="tracker-step">
+              <span class="tracker-dot" aria-hidden="true"></span>
+              <span class="tracker-label is-muted">Pripravljeno za prevzem</span>
+            </div>
+          </div>
+
+          <p class="status-note">
+            Predviden zaključek: danes ob 15:30. Ko bo vozilo pripravljeno, prejmeš obvestilo po e-pošti.
+          </p>
+        </section>
+
+        <section id="moje-rezervacije" class="table-card">
+          <div class="table-card-header">
+            <h2>Moje rezervacije</h2>
+          </div>
+
+          <div class="table-responsive">
+            <table class="bookings-table">
+              <thead>
+                <tr>
+                  <th>Datum in ura</th>
+                  <th>Storitev</th>
+                  <th>Vozilo</th>
+                  <th>Status</th>
+                  <th>Dejanja</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10. 12. 2026, 10:00</td>
+                  <td>Globinsko čiščenje notranjosti</td>
+                  <td>Audi RS6 Avant</td>
+                  <td><span class="status-pill">Potrjeno</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="rezervacija.html" class="btn btn-outline btn-sm">Prestavi</a>
+                      <a href="#moje-rezervacije" class="btn btn-outline btn-sm">Prekliči</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>18. 12. 2026, 08:00</td>
+                  <td>Poliranje + keramika</td>
+                  <td>BMW X3 M</td>
+                  <td><span class="status-pill">Čaka potrditev</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="rezervacija.html" class="btn btn-outline btn-sm">Prestavi</a>
+                      <a href="#moje-rezervacije" class="btn btn-outline btn-sm">Prekliči</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Moja garaža -->
+        <section id="moja-garaza" class="garage-section">
+          <h2>Moja garaža</h2>
+
+          <div class="garage-grid">
+            <article class="vehicle-card">
+              <div class="media-frame">
+                <img src="slike/garage-audi-rs6.jpg" alt="Audi RS6 Avant v garaži">
+              </div>
+              <h3>Audi RS6 Avant</h3>
+              <p class="vehicle-meta">Karavan · MB AB-123</p>
+              <p class="vehicle-service">Zadnja storitev: keramična zaščita, 06/2026</p>
+              <div>
+                <a href="#moje-rezervacije" class="btn btn-outline btn-sm">Zgodovina</a>
+              </div>
+            </article>
+
+            <article class="vehicle-card">
+              <div class="media-frame">
+                <img src="slike/garage-bmw-x3m.jpg" alt="BMW X3 M v garaži">
+              </div>
+              <h3>BMW X3 M</h3>
+              <p class="vehicle-meta">SUV · LJ CD-456</p>
+              <p class="vehicle-service">Zadnja storitev: zunanje pranje, 10/2026</p>
+              <div>
+                <a href="#moje-rezervacije" class="btn btn-outline btn-sm">Zgodovina</a>
+              </div>
+            </article>
+
+            <a href="rezervacija.html#korak-2" class="garage-add-card">
+              <span class="garage-add-plus" aria-hidden="true">+</span>
+              <span>Dodaj vozilo</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="kontakt" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>DETAILX GARAGE</h4>
+          <p>Beyond clean. Beyond ordinary.<br>Precision in every detail.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Povezave</h4>
+          <ul>
+            <li><a href="index.html#storitve">Storitve</a></li>
+            <li><a href="index.html#galerija">Galerija</a></li>
+            <li><a href="rezervacija.html">Rezervacija</a></li>
+            <li><a href="profil.html">Moj profil</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <p>Naslov: [ulica, kraj]</p>
+          <p>Tel.: [telefon]</p>
+          <p>E-pošta: [e-pošta]</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Delovni čas</h4>
+          <p>Pon–Pet: 8:00–18:00</p>
+          <p>Sob: 9:00–13:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 DetailX Garage · Crafted by Justin • Blaž • Tijan
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
