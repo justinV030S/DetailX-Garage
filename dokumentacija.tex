@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage[slovene]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hypertexnames=false]{hyperref}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{naslovna}{RGB}{31,58,96}
+\definecolor{sivo}{RGB}{90,101,115}
+\hypersetup{colorlinks=true,linkcolor=naslovna,urlcolor=naslovna,pdftitle={DetailX Garage - Dokumentacija spletne strani},pdfauthor={Justin Voros, Blaž Cimerman, Tijan Čontala}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{sivo} DETAILX GARAGE}
+\fancyhead[R]{\small\color{sivo} Dokumentacija spletne strani}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\graphicspath{{posnetki/}}
+\newcommand{\datoteka}[1]{\texttt{#1}}
+% Slike so dejanski posnetki zaslona lokalno odprtih HTML datotek.
+\newcommand{\prikaz}[3]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=.88\linewidth,height=.34\textheight,keepaspectratio]{#1}%
+    \caption{#2}%
+    \label{#3}
+  \end{figure}
+}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{2.8cm}
+  {\large\color{sivo} PROJEKTNA NALOGA -- DOKUMENTACIJA\par}
+  \vspace{.9cm}\rule{\textwidth}{.5pt}\par\vspace{1.1cm}
+  {\Huge\bfseries\color{naslovna} DetailX Garage\par}
+  \vspace{.35cm}
+  {\LARGE Dokumentacija spletne strani\par}
+  \vspace{.6cm}
+  {\large Beyond clean. Beyond ordinary.\par}
+  \vspace{1cm}\rule{\textwidth}{.5pt}\par
+  \vspace{2.4cm}
+  \raggedright
+  \textbf{Člani projektne skupine:}\par
+  Justin Voros\\
+  Blaž Cimerman\\
+  Tijan Čontala
+  \vspace{.9cm}\par
+  \textbf{GitHub repozitorij:}\\
+  \url{https://github.com/justinV030S/DetailX-Garage}\par
+  \textbf{Datum:} 10. 12. 2026
+  \vfill
+  \centering
+  {\small\color{sivo} Tehnična dokumentacija in navodila za uporabo\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\tableofcontents
+\newpage
+\section{Opis spletne strani}
+DetailX Garage je spletna stran za predstavitev avtomobilskega studia, ki se ukvarja s profesionalno nego, personalizacijo in diagnostiko vozil. Namen projekta je obiskovalcem na enem mestu predstaviti ponudbo, fotografije opravljenih del in način spletnega naročanja na storitve.
+
+Na spletni strani so predstavljeni detailing in poliranje, polepitev vozil s folijo (car wrapping) ter avto diagnostika. Domača stran vsebuje osnovne informacije, galerijo fotografij pred in po opravljenem delu, mnenja strank ter kontaktne podatke. Projekt ima še tri ločene podstrani: prijava oziroma registracija, rezervacija termina in uporabniški profil.
+
+Dokumentacija opisuje stanje glavne veje \datoteka{main} na dan 10. 12. 2026 (commit \datoteka{013fa01}). Trenutna različica je statični frontend, zato prikaz rezervacij, statusa vozil in prijave še ni povezan z zalednim sistemom.
+
+\section{Tehnični del}
+\subsection{Struktura projekta}
+Vse datoteke spletne strani so organizirane v mapi \datoteka{SpletnaStran}. Slike so shranjene lokalno, HTML datoteke pa uporabljajo skupno datoteko za oblikovanje.
+\begin{verbatim}
+DetailX-Garage/
+  SpletnaStran/
+    index.html
+    prijava.html
+    profil.html
+    rezervacija.html
+    style.css
+    slike/ (10 fotografij .jpg)
+  README.md
+  FUNKCIONALNOSTI.md
+  Wiki
+  pregled_obstojecih_resitev.tex
+  pregled_obstojecih_resitev.pdf
+  skrinshoti figma.zip
+  .DS_Store
+\end{verbatim}
+\begin{tabularx}{\textwidth}{@{}p{.43\textwidth}X@{}}
+\toprule
+\textbf{Mapa ali datoteka} & \textbf{Namen}\\\midrule
+\datoteka{SpletnaStran/index.html} & Domača stran s ponudbo, galerijo, mnenji in kontaktom.\\
+\datoteka{SpletnaStran/prijava.html} & Obrazca za prijavo in registracijo.\\
+\datoteka{SpletnaStran/profil.html} & Prikaz rezervacij, statusa obdelave in garaže.\\
+\datoteka{SpletnaStran/rezervacija.html} & Začetna struktura podstrani za rezervacijo.\\
+\datoteka{SpletnaStran/style.css} & Skupna pravila za postavitev, tipografijo, barve, gumbe in elemente strani.\\
+\datoteka{SpletnaStran/slike/} & Fotografije za naslovno sekcijo, kartice storitev, galerijo in garažo.\\
+\datoteka{README.md}, \datoteka{Wiki} & Predstavitev projekta, ekipe in storitev.\\
+\datoteka{FUNKCIONALNOSTI.md} & Seznam načrtovanih funkcionalnosti in njihovih prioritet.\\
+\datoteka{pregled\_obstojecih\_resitev.*} & Analiza sorodnih rešitev v izvorni in PDF obliki.\\
+\datoteka{skrinshoti figma.zip} & Posnetki prototipa uporabniškega vmesnika in toka navigacije.\\
+\datoteka{.DS\_Store} & Sistemska datoteka macOS; za delovanje strani ni potrebna.\\\bottomrule
+\end{tabularx}
+
+\subsection{Podstrani in povezave med njimi}
+V glavi HTML-strani je skupen navigacijski meni. Povezave so zapisane z elementom \datoteka{<a>} in atributom \datoteka{href}. Povezave na druge datoteke so relativne, povezave na razdelke pa uporabljajo identifikatorje (npr. \datoteka{\#storitve}). V nogi so dodatne povezave do storitev, galerije, rezervacije in profila.
+\begin{itemize}
+  \item \textbf{Domov:} povezave Storitve, Galerija, O nas in Kontakt obiskovalca premaknejo na ustrezen razdelek domače strani. Gumb Rezerviraj termin odpre \datoteka{rezervacija.html}, gumb Prijava pa \datoteka{prijava.html}.
+  \item \textbf{Prijava:} z zavihkoma lahko preklapljamo med prijavo in registracijo. Oba obrazca sta povezana s \datoteka{profil.html}, povezava za gosta pa vodi na rezervacijo.
+  \item \textbf{Profil:} stranski meni vodi do posameznih razdelkov profila. Nova rezervacija in Prestavi vodita na rezervacijsko podstran, Odjava pa nazaj na prijavo.
+  \item \textbf{Rezervacija:} dosegljiva je iz navigacije, kartic storitev in profila. Trenutno vsebuje glavo in nogo, obrazec za izbiro termina pa še ni implementiran.
+\end{itemize}
+
+Slika~\ref{fig:tok} prikazuje načrtovani tok navigacije med glavnimi zasloni.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.94\linewidth,height=.29\textheight,keepaspectratio]{00_tok_navigacije.png}
+  \caption{Načrt toka navigacije iz prototipa v Figmi.}
+  \label{fig:tok}
+\end{figure}
+
+\subsection{Uporabljene tehnologije in orodja}
+\begin{itemize}
+  \item \textbf{HTML5:} struktura strani, semantični elementi, navigacijske povezave, obrazci, slike in tabele.
+  \item \textbf{CSS3:} skupno oblikovanje s CSS spremenljivkami, Flexboxom, Gridom, karticami in psevdorazredi. S pomočjo izbirnikov \datoteka{:checked} se brez dodatne skripte preklapljajo zavihki prijave in filtrira galerija.
+  \item \textbf{JavaScript:} v prijavni strani je manjši vgrajeni dogodek \datoteka{onclick} za prehod na prijavo. Projekt ne vsebuje samostojnih JavaScript datotek.
+  \item \textbf{Figma:} izdelava prototipa in načrtovanje videza ter navigacije.
+  \item \textbf{Git in GitHub:} sledenje spremembam, delo v ločenih vejah članov skupine in združevanje sprememb v vejo \datoteka{main}.
+  \item \textbf{LaTeX:} priprava projektne dokumentacije in pretvorba dokumenta v PDF.
+\end{itemize}
+
+\subsection{Prenos in lokalni zagon}
+Za odpiranje trenutne različice je potreben samo spletni brskalnik. Nameščanje dodatnih knjižnic, podatkovne baze ali zalednega strežnika ni potrebno.
+\begin{enumerate}
+  \item Odpremo GitHub repozitorij: \url{https://github.com/justinV030S/DetailX-Garage}.
+  \item Na veji \datoteka{main} kliknemo zelen gumb \textbf{Code} in izberemo \textbf{Download ZIP}.
+  \item Preneseno ZIP datoteko razširimo in odpremo mapo \datoteka{SpletnaStran}.
+  \item Dvokliknemo \datoteka{index.html}. Domača stran se odpre v brskalniku. Ostale podstrani so dostopne prek navigacije.
+\end{enumerate}
+Če imamo nameščen Git, lahko projekt prenesemo tudi iz terminala:
+\begin{verbatim}
+git clone https://github.com/justinV030S/DetailX-Garage.git
+cd DetailX-Garage/SpletnaStran
+\end{verbatim}
+Nato datoteko \datoteka{index.html} odpremo v brskalniku. Pri premikanju projekta ohranimo strukturo map, saj so slike in povezave zapisane z relativnimi potmi.
+
+\clearpage
+\section{Navodila za uporabo}
+\subsection{Domača stran}
+Obiskovalec ob odprtju strani vidi uvodno predstavitev studia in gumba za rezervacijo ter ogled storitev. V zgornjem meniju lahko izbere želeni razdelek, iz kartic storitev pa se lahko premakne na rezervacijo.
+\begin{itemize}
+  \item \textbf{Storitve:} opis treh kategorij in okvirne začetne cene.
+  \item \textbf{Galerija:} primerjava stanja vozila pred in po izvedbi; filtri Vse, Poliranje, Notranjost, Keramika in Wrapping.
+  \item \textbf{O nas:} prikaz štirih korakov načrtovanega postopka rezervacije.
+  \item \textbf{Kontakt:} kontaktni podatki in delovni čas v nogi strani.
+\end{itemize}
+Slika~\ref{fig:domov} prikazuje domačo stran, slika~\ref{fig:storitve} kartice storitev, slika~\ref{fig:galerija} pa galerijo.
+\prikaz{domov.png}{Domača stran DetailX Garage.}{fig:domov}
+\clearpage
+\prikaz{storitve.png}{Razdelek Naše storitve.}{fig:storitve}
+\prikaz{galerija.png}{Galerija pred in po posegu s filtri.}{fig:galerija}
+
+\clearpage
+\subsection{Rezervacija termina}
+Do podstrani pridemo z gumbom Rezerviraj termin oziroma prek menija Rezervacija. Predvidena uporaba je izbira storitve in dodatkov, vnos podatkov o vozilu, izbira datuma in ure ter potrditev rezervacije.
+
+V trenutni različici HTML obrazec še ni izdelan. Načrtovani uporabniški koraki zato še ne omogočajo dejanske oddaje rezervacije. Poleg tega \datoteka{rezervacija.html} trenutno zahteva datoteko \datoteka{styles.css}, v projektu pa obstaja le \datoteka{style.css}. Zaradi tega se podstran ne oblikuje tako kot ostale.
+
+Slika~\ref{fig:rezervacija} prikazuje trenutno stanje rezervacijske strani. Na sliki~\ref{fig:rezervacija-prototip} je za primerjavo prikazan načrt obrazca iz Figme.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth,height=.29\textheight,keepaspectratio]{rezervacija.png}
+  \caption{Trenutno stanje rezervacijske podstrani (brez oblikovanja in obrazca).}
+  \label{fig:rezervacija}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.95\linewidth,height=.38\textheight,keepaspectratio]{02_rezervacija_termina.png}
+  \caption{Načrt rezervacijskega obrazca v Figmi.}
+  \label{fig:rezervacija-prototip}
+\end{figure}
+
+\clearpage
+\subsection{Prijava in registracija}
+Z gumbom Prijava v glavi odpremo prijavno stran. Obiskovalec lahko vnese e-pošto in geslo ali preklopi na registracijo. Pri registraciji so predvidena polja za ime in priimek, e-pošto, telefon in geslo. Za nadaljevanje brez računa izbere povezavo za rezervacijo kot gost.
+
+Obrazca imata osnovno preverjanje obveznih polj v brskalniku, po oddaji pa vodita na \datoteka{profil.html}. Prava prijava, registracija, obnova gesla ter varno shranjevanje gesel niso implementirani. Obrazca uporabljata metodo GET, zato za prikaz uporabljamo samo izmišljene podatke in ne pravih gesel.
+
+Slika~\ref{fig:prijava} prikazuje prijavni zaslon, slika~\ref{fig:registracija} pa preklop na registracijo.
+\prikaz{prijava.png}{Obrazec za prijavo.}{fig:prijava}
+\prikaz{registracija.png}{Zavihek Registracija.}{fig:registracija}
+
+\clearpage
+\subsection{Moj profil}
+Uporabniški profil je dostopen prek prijave ali povezave Moj profil v nogi. Vsebuje stranski meni, pregled trenutne obdelave vozila, tabelo rezervacij in razdelek Moja garaža. Obiskovalec lahko s povezavami prehaja med razdelki, odpre novo rezervacijo ali se vrne na prijavno stran.
+
+Tabela vsebuje vzorčne rezervacije, datume, imena storitev ter statuse. Kartice garaže prikazujejo vozila in zadnje storitve. Gumb Prestavi vodi na rezervacijsko podstran, Prekliči pa ostane v razdelku rezervacij; podatki se za zdaj ne spreminjajo. Tudi dodajanje vozil in pošiljanje obvestil še nista povezana z zaledjem.
+
+Profil je prikazan na sliki~\ref{fig:profil}, kartice vozil pa na sliki~\ref{fig:garaza}.
+\begingroup
+\renewcommand{\prikaz}[3]{\begin{figure}[H]\centering\includegraphics[width=.83\linewidth,height=.25\textheight,keepaspectratio]{#1}\caption{#2}\label{#3}\end{figure}}
+\prikaz{profil.png}{Uporabniški profil s statusom in rezervacijami.}{fig:profil}
+\prikaz{garaza.png}{Razdelek Moja garaža.}{fig:garaza}
+\endgroup
+
+\section{Zaključek}
+Izdelali smo osnovo spletne strani DetailX Garage s predstavitvijo storitev, galerijo, obrazci za prijavo in registracijo ter prikazom uporabniškega profila. Strani so med seboj povezane in jih lahko obiskovalec odpre brez dodatne namestitve. Za polno funkcionalno rešitev je treba dokončati rezervacijsko podstran in dodati zaledni sistem z varno prijavo, shranjevanjem podatkov in upravljanjem rezervacij.
+
+\end{document}
