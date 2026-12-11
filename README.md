@@ -1,3 +1,6 @@
+## 🌐 Objavljena spletna stran
+Spletna stran je dostopna na GitHub Pages: [https://justinv030s.github.io/DetailX-Garage/](https://justinv030s.github.io/DetailX-Garage/)
+
 # 🏎️ DETAILX GARAGE
 ### BEYOND CLEAN. BEYOND ORDINARY.
 
