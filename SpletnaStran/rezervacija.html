@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rezervacija termina — DetailX Garage</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
@@ -30,7 +30,386 @@
     </div>
   </header>
 
-    <footer id="kontakt" class="site-footer">
+  <main class="page-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Drobtinice">
+        <a href="index.html">Domov</a> / <span>Rezervacija</span>
+      </nav>
+
+      <h1 class="page-title">Rezervacija termina</h1>
+
+      <div class="step-bar" aria-label="Koraki rezervacije">
+        <a href="#korak-1" class="step-pill is-done">1 Storitev</a>
+        <a href="#korak-2" class="step-pill is-done">2 Vozilo</a>
+        <a href="#korak-3" class="step-pill is-active">3 Termin</a>
+        <a href="#korak-4" class="step-pill">4 Podatki</a>
+      </div>
+
+      <form action="profil.html" method="get" class="booking-layout">
+        <div class="booking-steps">
+          <!-- Korak 1: Izberi storitev -->
+          <section id="korak-1" class="booking-card">
+            <h2>1. Izberi storitev</h2>
+            <div class="service-options">
+              <div>
+                <input type="radio" name="storitev" id="storitev-pranje" value="zunanje-pranje" class="sr-only">
+                <label for="storitev-pranje" class="service-option-label">
+                  <span class="service-option-left">
+                    <span class="radio-circle" aria-hidden="true"></span>
+                    <span>
+                      <span class="service-option-title">Zunanje pranje</span>
+                      <span class="service-option-desc">Ročno pranje, platišča, sušenje · ~1 h</span>
+                    </span>
+                  </span>
+                  <span class="service-option-price">od 50 €</span>
+                </label>
+              </div>
+
+              <div>
+                <input type="radio" name="storitev" id="storitev-globinsko" value="globinsko-ciscenje" class="sr-only" checked>
+                <label for="storitev-globinsko" class="service-option-label">
+                  <span class="service-option-left">
+                    <span class="radio-circle" aria-hidden="true"></span>
+                    <span>
+                      <span class="service-option-title">Globinsko čiščenje notranjosti</span>
+                      <span class="service-option-desc">Sesanje, sedeži, armatura, stekla · ~3 h</span>
+                    </span>
+                  </span>
+                  <span class="service-option-price">od 80 €</span>
+                </label>
+              </div>
+
+              <div>
+                <input type="radio" name="storitev" id="storitev-poliranje" value="poliranje-keramika" class="sr-only">
+                <label for="storitev-poliranje" class="service-option-label">
+                  <span class="service-option-left">
+                    <span class="radio-circle" aria-hidden="true"></span>
+                    <span>
+                      <span class="service-option-title">Poliranje + keramična zaščita</span>
+                      <span class="service-option-desc">Korekcija laka in keramični premaz · ~2 dni</span>
+                    </span>
+                  </span>
+                  <span class="service-option-price">od 250 €</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section id="korak-2" class="booking-card">
+            <h2>2. Tip vozila in dodatki</h2>
+
+            <div class="vehicle-pills" role="group" aria-label="Tip vozila">
+              <div>
+                <input type="radio" name="vozilo" id="vozilo-limuzina" value="limuzina" class="sr-only">
+                <label for="vozilo-limuzina" class="vehicle-pill-label">Limuzina</label>
+              </div>
+              <div>
+                <input type="radio" name="vozilo" id="vozilo-karavan" value="karavan" class="sr-only" checked>
+                <label for="vozilo-karavan" class="vehicle-pill-label">Karavan</label>
+              </div>
+              <div>
+                <input type="radio" name="vozilo" id="vozilo-suv" value="suv" class="sr-only">
+                <label for="vozilo-suv" class="vehicle-pill-label">SUV</label>
+              </div>
+              <div>
+                <input type="radio" name="vozilo" id="vozilo-kombi" value="kombi" class="sr-only">
+                <label for="vozilo-kombi" class="vehicle-pill-label">Kombi</label>
+              </div>
+            </div>
+
+            <p class="addons-heading">Dodatki</p>
+            <div class="addons-list">
+              <label class="addon-row">
+                <span class="addon-left">
+                  <input type="checkbox" name="dodatek" value="dlake" class="addon-checkbox" checked>
+                  <span>Odstranjevanje dlak hišnih ljubljenčkov</span>
+                </span>
+                <span class="addon-price">+ 20 €</span>
+              </label>
+
+              <label class="addon-row">
+                <span class="addon-left">
+                  <input type="checkbox" name="dodatek" value="motor" class="addon-checkbox">
+                  <span>Čiščenje motornega prostora</span>
+                </span>
+                <span class="addon-price">+ 25 €</span>
+              </label>
+
+              <label class="addon-row">
+                <span class="addon-left">
+                  <input type="checkbox" name="dodatek" value="platisca" class="addon-checkbox">
+                  <span>Zaščita platišč</span>
+                </span>
+                <span class="addon-price">+ 30 €</span>
+              </label>
+            </div>
+          </section>
+
+          <section id="korak-3" class="booking-card">
+            <h2>3. Izberi termin</h2>
+
+            <div class="datetime-grid">
+              <div class="calendar-box">
+                <div class="calendar-header">
+                  <span class="calendar-nav" aria-hidden="true">‹</span>
+                  <span>December 2026</span>
+                  <span class="calendar-nav" aria-hidden="true">›</span>
+                </div>
+
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>P</span>
+                  <span>T</span>
+                  <span>S</span>
+                  <span>Č</span>
+                  <span>P</span>
+                  <span>S</span>
+                  <span>N</span>
+                </div>
+
+                <div class="calendar-days" role="group" aria-label="Izbira datuma v decembru 2026">
+                  <span class="cal-day-empty" aria-hidden="true"></span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-1" value="2026-12-01" class="sr-only">
+                    <label for="dan-1" class="cal-day-label">1</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-2" value="2026-12-02" class="sr-only">
+                    <label for="dan-2" class="cal-day-label">2</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">3</span>
+                  <span class="cal-day-disabled" aria-disabled="true">4</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-5" value="2026-12-05" class="sr-only">
+                    <label for="dan-5" class="cal-day-label">5</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">6</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-7" value="2026-12-07" class="sr-only">
+                    <label for="dan-7" class="cal-day-label">7</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">8</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-9" value="2026-12-09" class="sr-only">
+                    <label for="dan-9" class="cal-day-label">9</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-10" value="2026-12-10" class="sr-only" checked>
+                    <label for="dan-10" class="cal-day-label">10</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-11" value="2026-12-11" class="sr-only">
+                    <label for="dan-11" class="cal-day-label">11</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-12" value="2026-12-12" class="sr-only">
+                    <label for="dan-12" class="cal-day-label">12</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">13</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-14" value="2026-12-14" class="sr-only">
+                    <label for="dan-14" class="cal-day-label">14</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">15</span>
+                  <span class="cal-day-disabled" aria-disabled="true">16</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-17" value="2026-12-17" class="sr-only">
+                    <label for="dan-17" class="cal-day-label">17</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-18" value="2026-12-18" class="sr-only">
+                    <label for="dan-18" class="cal-day-label">18</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-19" value="2026-12-19" class="sr-only">
+                    <label for="dan-19" class="cal-day-label">19</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">20</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-21" value="2026-12-21" class="sr-only">
+                    <label for="dan-21" class="cal-day-label">21</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-22" value="2026-12-22" class="sr-only">
+                    <label for="dan-22" class="cal-day-label">22</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-23" value="2026-12-23" class="sr-only">
+                    <label for="dan-23" class="cal-day-label">23</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-24" value="2026-12-24" class="sr-only">
+                    <label for="dan-24" class="cal-day-label">24</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-25" value="2026-12-25" class="sr-only">
+                    <label for="dan-25" class="cal-day-label">25</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-26" value="2026-12-26" class="sr-only">
+                    <label for="dan-26" class="cal-day-label">26</label>
+                  </div>
+
+                  <span class="cal-day-disabled" aria-disabled="true">27</span>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-28" value="2026-12-28" class="sr-only">
+                    <label for="dan-28" class="cal-day-label">28</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-29" value="2026-12-29" class="sr-only">
+                    <label for="dan-29" class="cal-day-label">29</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-30" value="2026-12-30" class="sr-only">
+                    <label for="dan-30" class="cal-day-label">30</label>
+                  </div>
+
+                  <div class="cal-cell">
+                    <input type="radio" name="datum" id="dan-31" value="2026-12-31" class="sr-only">
+                    <label for="dan-31" class="cal-day-label">31</label>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p class="timeslots-title">Četrtek, 10. 12. 2026</p>
+                <div class="timeslots-list" role="group" aria-label="Izbira ure">
+                  <div>
+                    <input type="radio" name="ura" id="ura-08" value="08:00" class="sr-only">
+                    <label for="ura-08" class="slot-label">08:00</label>
+                  </div>
+                  <div>
+                    <input type="radio" name="ura" id="ura-10" value="10:00" class="sr-only" checked>
+                    <label for="ura-10" class="slot-label">10:00</label>
+                  </div>
+                  <div>
+                    <input type="radio" name="ura" id="ura-12" value="12:00" class="sr-only">
+                    <label for="ura-12" class="slot-label">12:00</label>
+                  </div>
+                  <div>
+                    <span class="slot-disabled" aria-disabled="true">14:00</span>
+                  </div>
+                  <div>
+                    <input type="radio" name="ura" id="ura-16" value="16:00" class="sr-only">
+                    <label for="ura-16" class="slot-label">16:00</label>
+                  </div>
+                </div>
+                <p class="timeslots-note">Sivo = zasedeno</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="korak-4" class="booking-card">
+            <h2>4. Kontaktni podatki</h2>
+
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="ime-priimek">Ime in priimek</label>
+                <input type="text" id="ime-priimek" name="ime" class="form-input" placeholder="Janez Novak">
+              </div>
+
+              <div class="form-field">
+                <label for="eposta">E-pošta</label>
+                <input type="email" id="eposta" name="eposta" class="form-input" placeholder="ime@primer.si">
+              </div>
+
+              <div class="form-field">
+                <label for="telefon">Telefon</label>
+                <input type="tel" id="telefon" name="telefon" class="form-input" placeholder="041 000 000">
+              </div>
+
+              <div class="form-field">
+                <label for="registrska">Registrska oznaka</label>
+                <input type="text" id="registrska" name="registrska" class="form-input" placeholder="MB AB-123">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="opomba">Opomba (neobvezno)</label>
+              <textarea id="opomba" name="opomba" class="form-textarea" placeholder="Posebne želje ali stanje vozila ..."></textarea>
+            </div>
+
+            <p class="login-hint">
+              Imaš račun? <a href="prijava.html">Prijavi se in podatki se izpolnijo samodejno.</a>
+            </p>
+          </section>
+
+          <div class="booking-bottom-actions">
+            <a href="index.html" class="btn btn-outline">← Nazaj</a>
+            <button type="submit" class="btn btn-primary">Potrdi rezervacijo</button>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="Povzetek naročila">
+          <h2>Povzetek naročila</h2>
+
+          <dl class="summary-list">
+            <div>
+              <dt class="summary-item-label">Storitev</dt>
+              <dd class="summary-item-value">Globinsko čiščenje notranjosti</dd>
+            </div>
+            <div>
+              <dt class="summary-item-label">Vozilo</dt>
+              <dd class="summary-item-value">Karavan</dd>
+            </div>
+            <div>
+              <dt class="summary-item-label">Dodatki</dt>
+              <dd class="summary-item-value">Odstranjevanje dlak (+20 €)</dd>
+            </div>
+            <div>
+              <dt class="summary-item-label">Termin</dt>
+              <dd class="summary-item-value">10. 12. 2026 ob 10:00</dd>
+            </div>
+            <div>
+              <dt class="summary-item-label">Trajanje</dt>
+              <dd class="summary-item-value">~3,5 h</dd>
+            </div>
+          </dl>
+
+          <hr class="summary-divider">
+
+          <div class="summary-total">
+            <span class="summary-total-label">Skupaj (informativno)</span>
+            <span class="summary-total-price">100 €</span>
+          </div>
+
+          <p class="summary-note">
+            Končna cena se potrdi ob prevzemu vozila. Po oddaji prejmeš potrditveno e-pošto.
+          </p>
+
+          <button type="submit" class="btn btn-primary btn-full">Potrdi rezervacijo</button>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <footer id="kontakt" class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
@@ -63,7 +442,7 @@
       </div>
 
       <div class="footer-bottom">
-        © 2026 DetailX Garage · Coded by Blaž • Designed by Tijan • Documented by Justin 
+        © 2026 DetailX Garage · Crafted by Justin • Blaž • Tijan
       </div>
     </div>
   </footer>
