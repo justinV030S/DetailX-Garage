@@ -1,0 +1,11 @@
+# Testni scenarij: Pregled storitev in filtriranje galerije Prej / Potem
+
+| Polje | Opis |
+| :--- | :--- |
+| **ID testa** | TS-03 (pokriva funkcionalnosti **F01** in **F09**) |
+| **Naslov** | Navigacija do paketov storitev in filtriranje fotografij v galeriji Prej / Potem po kategorijah |
+| **Avtor** | Tijan Čontala |
+| **Namen** | Preveriti, ali sidrne povezave na domači strani pravilno vodijo do pregleda detailing storitev in galerije ter ali interaktivni filtri v razdelku *Galerija – prej / potem* pravilno filtrirajo prikazane pare fotografij glede na izbrano vrsto storitve. |
+| **Predpogoji** | 1. Spletna stran **DetailX Garage** je odprta v spletnem brskalniku na domači strani (`index.html`) prek povezave v `README.md` (ali lokalno z odpiranjem `SpletnaStran/index.html`).<br>2. Za izvedbo testa prijava ali vnos tekstovnih podatkov nista potrebna. |
+| **Koraki za izvedbo testa** | 1. Na domači strani (`index.html`) v zgornji navigacijski vrstici klikni povezavo **»Storitve«**.<br>2. Preveri, da se stran pomakne do razdelka **»Naše storitve«**, kjer so prikazane 3 kartice: **»Detailing & poliranje«** (`od 50 €`), **»Car wrapping«** (`po dogovoru`) in **»Avto diagnostika«** (`od 40 €`).<br>3. V zgornji navigacijski vrstici klikni povezavo **»Galerija«**, da se stran pomakne do razdelka **»Galerija – prej / potem«**.<br>4. Preveri privzeto stanje galerije: gumb **»Vse«** je obarvan črno, pod njim pa so v mreži prikazane **4 fotografije** z oznakami `PREJ` in `POTEM`.<br>5. Klikni na gumb filtra **»Poliranje«** in preveri število prikazanih slik.<br>6. Klikni na gumb filtra **»Keramika«** in preveri število prikazanih slik.<br>7. Klikni na gumb filtra **»Wrapping«** in preveri število prikazanih slik.<br>8. Klikni nazaj na gumb filtra **»Vse«**. |
+| **Pričakovani rezultat** | • Klik na **»Storitve«** in **»Galerija«** v navigaciji gladko pomakne pogled na ustrezni sekciji domače strani, vse tri kartice storitev pa vsebujejo fotografijo, opis, ceno in gumb *Več o storitvi*.<br>• Ob kliku na posamezni filter (**»Poliranje«**, **»Keramika«** ali **»Wrapping«**) se izbrani gumb obarva črno, mreža galerije pa se filtrira in prikaže samo ustrezni **2 fotografiji** (par `PREJ` in `POTEM` za izbrano kategorijo).<br>• Po ponovnem kliku na **»Vse«** so v galeriji spet vidne vse **4 fotografije**. |
